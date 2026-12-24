@@ -19,4 +19,9 @@ export class Detail {
   maintenant = Date.now();
 
   evenement() { return this.service.trouver(Number(this.id())); }
+    recommandes(id: number, categorie: string) {
+    return this.service.liste()
+      .filter(x => x.categorie === categorie && x.id !== id && x.date.getTime() > this.maintenant)
+      .slice(0, 3);
+  }
 }

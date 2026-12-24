@@ -11,7 +11,17 @@
 
 @if (reservations.dejaReserve(e.id)) {
 <p>Vous êtes déjà inscrit</p>
-} @else if (e.placesReservees
+@defer (on viewport) {
+<h2>Événements recommandés</h2>
+@for (r of recommandes(e.id, e.categorie); track r.id) {
+<p><a [routerLink]="['/evenements', r.id]">{{ r.titre }}</a></p>
+} @empty {
+<p>Aucune recommandation.</p>
+} } @placeholder {
+<p>...</p>
+} @loading (minimum 500ms) {
+<p>Chargement...</p>
+} } @else if (e.placesReservees
 < e.capacite && e.date.getTime()> maintenant) {
     <a [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a> } } @else {
     <p>Événement introuvable</p>
