@@ -1,0 +1,17 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: #1b1b2f;
+    color: #fff;
+}
+
+a {
+    color: #fff;
+    margin-right: 16px;
+}
+
+.actif {
+    color: #ffd166;
+}

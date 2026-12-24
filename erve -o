@@ -1,0 +1,52 @@
+ .../composants/badge-categorie/badge-categorie.css |   0
+ .../badge-categorie/badge-categorie.html           |   1 [32m+[m
+ .../badge-categorie/badge-categorie.spec.ts        |  21 [32m+++++[m
+ .../composants/badge-categorie/badge-categorie.ts  |   9 [32m++[m
+ .../composants/carte-evenement/carte-evenement.css |   0
+ .../carte-evenement/carte-evenement.html           |   1 [32m+[m
+ .../carte-evenement/carte-evenement.spec.ts        |  21 [32m+++++[m
+ .../composants/carte-evenement/carte-evenement.ts  |   9 [32m++[m
+ src/app/composants/en-tete/en-tete.css             |   0
+ src/app/composants/en-tete/en-tete.html            |   1 [32m+[m
+ src/app/composants/en-tete/en-tete.spec.ts         |  21 [32m+++++[m
+ src/app/composants/en-tete/en-tete.ts              |   9 [32m++[m
+ src/app/composants/pied-page/pied-page.css         |   0
+ src/app/composants/pied-page/pied-page.html        |   1 [32m+[m
+ src/app/composants/pied-page/pied-page.spec.ts     |  21 [32m+++++[m
+ src/app/composants/pied-page/pied-page.ts          |   9 [32m++[m
+ src/app/donnees/evenements.ts                      | 100 [32m+++++++++++++++++++++[m
+ src/app/modeles/evenement.ts                       |  13 [32m+++[m
+ src/app/modeles/reservation.ts                     |   8 [32m++[m
+ src/app/modeles/utilisateur.ts                     |   5 [32m++[m
+ src/app/pages/connexion/connexion.css              |   0
+ src/app/pages/connexion/connexion.html             |   1 [32m+[m
+ src/app/pages/connexion/connexion.spec.ts          |  21 [32m+++++[m
+ src/app/pages/connexion/connexion.ts               |   9 [32m++[m
+ src/app/pages/detail/detail.css                    |   0
+ src/app/pages/detail/detail.html                   |   1 [32m+[m
+ src/app/pages/detail/detail.spec.ts                |  21 [32m+++++[m
+ src/app/pages/detail/detail.ts                     |   9 [32m++[m
+ src/app/pages/introuvable/introuvable.css          |   0
+ src/app/pages/introuvable/introuvable.html         |   1 [32m+[m
+ src/app/pages/introuvable/introuvable.spec.ts      |  21 [32m+++++[m
+ src/app/pages/introuvable/introuvable.ts           |   9 [32m++[m
+ src/app/pages/liste/liste.css                      |   0
+ src/app/pages/liste/liste.html                     |   1 [32m+[m
+ src/app/pages/liste/liste.spec.ts                  |  21 [32m+++++[m
+ src/app/pages/liste/liste.ts                       |   9 [32m++[m
+ .../pages/mes-reservations/mes-reservations.css    |   0
+ .../pages/mes-reservations/mes-reservations.html   |   1 [32m+[m
+ .../mes-reservations/mes-reservations.spec.ts      |  21 [32m+++++[m
+ src/app/pages/mes-reservations/mes-reservations.ts |   9 [32m++[m
+ .../pages/nouvel-evenement/nouvel-evenement.css    |   0
+ .../pages/nouvel-evenement/nouvel-evenement.html   |   1 [32m+[m
+ .../nouvel-evenement/nouvel-evenement.spec.ts      |  21 [32m+++++[m
+ src/app/pages/nouvel-evenement/nouvel-evenement.ts |   9 [32m++[m
+ src/app/pages/reservation/reservation.css          |   0
+ src/app/pages/reservation/reservation.html         |   1 [32m+[m
+ src/app/pages/reservation/reservation.spec.ts      |  21 [32m+++++[m
+ src/app/pages/reservation/reservation.ts           |   9 [32m++[m
+ src/app/services/evenements.ts                     |  52 [32m+++++++++++[m
+ src/app/services/reservations.ts                   |  49 [32m++++++++++[m
+ src/app/services/session.ts                        |  35 [32m++++++++[m
+ 51 files changed, 603 insertions(+)

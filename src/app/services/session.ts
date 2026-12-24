@@ -1,35 +1,24 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Utilisateur } from '../modeles/utilisateur';
 
-const COMPTES = [
-  { email: 'etudiant@iset.tn', mdp: 'etudiant123', nom: 'Étudiant Démo', role: 'etudiant' as const },
-  { email: 'club@iset.tn', mdp: 'club123', nom: 'Club EventHub', role: 'organisateur' as const },
-];
-
 @Injectable({ providedIn: 'root' })
-export class SessionService {
-  private readonly _utilisateur = signal<Utilisateur | null>(null);
+export class Session {
+  private comptes = [
+    { email: 'etudiant@iset.tn', motDePasse: 'etudiant123', nom: 'Étudiant Démo', role: 'etudiant' as const },
+    { email: 'club@iset.tn', motDePasse: 'club123', nom: 'Club Informatique', role: 'organisateur' as const },
+  ];
 
+  private _utilisateur = signal<Utilisateur | null>(null);
   readonly utilisateur = this._utilisateur.asReadonly();
-  readonly estConnecte = computed(() => this._utilisateur() !== null);
-  readonly estOrganisateur = computed(() => this._utilisateur()?.role === 'organisateur');
 
-  connecter(email: string, mdp: string): boolean {
-    const emailPropre = email.trim().toLowerCase();
-    const compte = COMPTES.find(
-      (c) => c.email.toLowerCase() === emailPropre && c.mdp === mdp,
-    );
-    if (!compte) return false;
-
-    this._utilisateur.set({
-      email: compte.email,
-      nom: compte.nom,
-      role: compte.role,
-    });
+  connecter(email: string, motDePasse: string): boolean {
+    const c = this.comptes.find(c => c.email === email && c.motDePasse === motDePasse);
+    if (!c) return false;
+    this._utilisateur.set({ email: c.email, nom: c.nom, role: c.role });
     return true;
   }
 
-  deconnecter() {
-    this._utilisateur.set(null);
-  }
+  deconnecter() { this._utilisateur.set(null); }
+  connecte() { return this._utilisateur() !== null; }
+  role() { return this._utilisateur()?.role; }
 }

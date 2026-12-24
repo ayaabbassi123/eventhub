@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { SessionService } from '../../services/session';
+import { Reservations } from '../../services/reservations';
 
 @Component({
-  imports: [],
   selector: 'app-en-tete',
-  styleUrl: './en-tete.css',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './en-tete.html',
+  styleUrl: './en-tete.css',
 })
-export class EnTete {}
+export class EnTete {
+  session = inject(SessionService);
+  reservations = inject(Reservations);
+}
