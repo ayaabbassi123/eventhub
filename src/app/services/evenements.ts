@@ -8,4 +8,8 @@ export class Evenements {
   readonly liste = this._liste.asReadonly();
 
   trouver(id: number) { return this._liste().find(e => e.id === id); }
+    modifierPlaces(id: number, nb: number) {
+    this._liste.update(l => l.map(e =>
+      e.id === id ? { ...e, placesReservees: e.placesReservees + nb } : e));
+  }
 }
