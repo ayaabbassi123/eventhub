@@ -1,1 +1,13 @@
-<p>mes-reservations works!</p>
+<h1>Mes réservations</h1>
+
+@for (r of reservations.miennes(); track r.id) {
+<article>
+    <h2>{{ evenements.trouver(r.evenementId)?.titre }}</h2>
+    <p>Date : {{ evenements.trouver(r.evenementId)?.date | date: 'd MMM y, HH:mm' }}</p>
+    <p>Places : {{ r.nbPlaces }}</p>
+    <p>Réservé le {{ r.dateReservation | date: 'd MMM y' }}</p>
+    <button (click)="reservations.annuler(r)">Annuler</button>
+</article>
+} @empty {
+<p>Aucune réservation. <a routerLink="/evenements">Voir les événements</a></p>
+}

@@ -1,1 +1,21 @@
-<p>nouvel-evenement works!</p>
+<h1>Nouvel événement</h1>
+<form [formGroup]="form" (ngSubmit)="publier()">
+    <p>Titre (5 à 60) <input formControlName="titre"></p>
+    <p>Description (20 min) <textarea formControlName="description"></textarea></p>
+    <p>Catégorie
+        <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+    </p>
+    <p>Club <input formControlName="club"></p>
+    <p>Lieu <input formControlName="lieu"></p>
+    <p>Date et heure <input type="datetime-local" formControlName="date"></p>
+    @if (form.controls.date.errors?.['dateFuture']) {
+    <p class="erreur">La date doit être future.</p> }
+    <p>Capacité (5 min) <input type="number" formControlName="capacite"></p>
+    <p><label><input type="checkbox" formControlName="gratuit"> Gratuit</label></p>
+    <button type="submit" [disabled]="form.invalid">Publier</button>
+</form>

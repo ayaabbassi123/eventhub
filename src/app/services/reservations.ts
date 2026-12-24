@@ -23,4 +23,8 @@ export class Reservations {
       { id: Date.now(), evenementId, email, nbPlaces, telephone, dateReservation: new Date() }]);
     this.evenements.modifierPlaces(evenementId, nbPlaces);
   }
+    annuler(r: Reservation) {
+    this._liste.update(l => l.filter(x => x.id !== r.id));
+    this.evenements.modifierPlaces(r.evenementId, -r.nbPlaces);
+  }
 }
