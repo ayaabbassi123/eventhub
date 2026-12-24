@@ -6,4 +6,6 @@ import { Evenement } from '../modeles/evenement';
 export class Evenements {
   private _liste = signal<Evenement[]>(EVENEMENTS);
   readonly liste = this._liste.asReadonly();
+
+  trouver(id: number) { return this._liste().find(e => e.id === id); }
 }

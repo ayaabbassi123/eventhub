@@ -6,6 +6,11 @@ import { Session } from './session';
 export class Reservations {
   private session = inject(Session);
   private _liste = signal<Reservation[]>([]);
+
   readonly miennes = computed(() =>
     this._liste().filter(r => r.email === this.session.utilisateur()?.email));
+
+  dejaReserve(evenementId: number) {
+    return this.miennes().some(r => r.evenementId === evenementId);
+  }
 }
