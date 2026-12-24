@@ -1,1 +1,12 @@
-<p>connexion works!</p>
+<h1>Connexion</h1>
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+    <p>E-mail <input type="email" formControlName="email"></p>
+    @if (email.invalid && email.touched) {
+    <p class="erreur">E-mail valide obligatoire.</p> }
+
+    <p>Mot de passe <input type="password" formControlName="motDePasse"></p>
+    @if (motDePasse.invalid && motDePasse.touched) {
+    <p class="erreur">Mot de passe obligatoire.</p> } @if (echec()) {
+    <p class="erreur">Identifiants incorrects.</p> }
+    <button type="submit">Se connecter</button>
+</form>
