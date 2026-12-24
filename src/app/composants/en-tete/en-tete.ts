@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { SessionService } from '../../services/session';
+import { Session } from '../../services/session';
 import { Reservations } from '../../services/reservations';
+
 
 @Component({
   selector: 'app-en-tete',
@@ -10,6 +11,6 @@ import { Reservations } from '../../services/reservations';
   styleUrl: './en-tete.css',
 })
 export class EnTete {
-  session = inject(SessionService);
+  session = inject(Session);
   reservations = inject(Reservations);
 }

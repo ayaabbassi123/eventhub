@@ -1,1 +1,7 @@
-<p>liste works!</p>
+<p>Favoris : {{ favoris().length }}</p>
+<div class="grille">
+    @for (e of service.liste(); track e.id) {
+    <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" /> } @empty {
+    <p>Aucun événement ne correspond à votre recherche</p>
+    }
+</div>
