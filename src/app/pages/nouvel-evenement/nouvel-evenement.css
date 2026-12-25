@@ -1,3 +1,151 @@
 .erreur {
-    color: #c3002f;
+    display: inline-block;
+    width: fit-content;
+    margin: 0.15rem 0 0;
+    padding: 0.28rem 0.68rem;
+    border-radius: 9999px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+:host {
+    display: block;
+    background: #ffffff;
+}
+
+.formulaire-page {
+    background: #ffffff;
+    padding: 2rem 1.25rem;
+}
+
+.formulaire-carte {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+}
+
+.formulaire-entete {
+    margin-bottom: 1.5rem;
+}
+
+.formulaire-entete h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sous-titre {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    color: #64748b;
+}
+
+.formulaire-grille {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+}
+
+.ligne-deux {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+}
+
+.champ label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.champ :is(input, textarea, select) {
+    width: 100%;
+    box-sizing: border-box;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    font: inherit;
+    font-size: 0.94rem;
+    outline: none;
+}
+
+.champ textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.champ :is(input, textarea, select):focus {
+    background: #ffffff;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+}
+
+.erreur {
+    display: inline-block;
+    width: fit-content;
+    margin: 0.15rem 0 0;
+    padding: 0.28rem 0.68rem;
+    border-radius: 9999px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.case-gratuit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    padding: 0.45rem 0.85rem;
+    border-radius: 9999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.btn-publier {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #6d28d9;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 0.72rem 1.5rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-publier:disabled {
+    background: #ede9fe;
+    color: #7c3aed;
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .ligne-deux {
+        grid-template-columns: 1fr;
+    }
 }

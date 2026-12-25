@@ -1,0 +1,81 @@
+:host {
+    display: block;
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 2px solid #ddd6fe;
+    border-radius: 20px;
+    color: #0f172a;
+}
+
+h1 {
+    margin: 12px 0;
+    font-size: 1.9rem;
+}
+
+h2 {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd6fe;
+    font-size: 1.2rem;
+}
+
+p {
+    color: #475569;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: #d92828;
+}
+
+a {
+    color: #6d28d9;
+}
+
+a[href$="/reserver"] {
+    /* bouton Réserver */
+    display: block;
+    margin: 20px auto;
+    width: fit-content;
+    padding: 12px 40px;
+    background: #088c29;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+a[href$="/reserver"]:hover {
+    background: #5b21b6;
+}
+
+h2~p a[href^="/evenements/"] {
+    display: block;
+    padding: 12px 16px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+:host>p:last-child {
+    text-align: center;
+    margin-top: 24px;
+}
+
+:host>p:last-child a {
+    display: inline-block;
+    padding: 8px 24px;
+    border: 2px solid #6d28d9;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+:host>p:last-child a:hover {
+    background: #6d28d9;
+    color: #ffffff;
+}

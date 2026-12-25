@@ -1,12 +1,30 @@
-<h1>Connexion</h1>
-<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
-    <p>E-mail <input type="email" formControlName="email"></p>
-    @if (email.invalid && email.touched) {
-    <p class="erreur">E-mail valide obligatoire.</p> }
+<section class="connexion-page">
+    <div class="connexion-carte">
+        <div class="connexion-entete">
+            <h1>Connexion</h1>
+            <p class="sous-titre">Accédez à vos réservations EventHub</p>
+        </div>
 
-    <p>Mot de passe <input type="password" formControlName="motDePasse"></p>
-    @if (motDePasse.invalid && motDePasse.touched) {
-    <p class="erreur">Mot de passe obligatoire.</p> } @if (echec()) {
-    <p class="erreur">Identifiants incorrects.</p> }
-    <button type="submit">Se connecter</button>
-</form>
+        <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate class="connexion-form">
+            <div class="champ">
+                <label for="email">E-mail</label>
+                <input id="email" type="email" formControlName="email" [class.invalide]="email.invalid && email.touched" /> @if (email.invalid && email.touched) {
+                <p class="erreur">E-mail valide obligatoire.</p>
+                }
+            </div>
+
+            <div class="champ">
+                <label for="motDePasse">Mot de passe</label>
+                <input id="motDePasse" type="password" formControlName="motDePasse" [class.invalide]="motDePasse.invalid && motDePasse.touched" /> @if (motDePasse.invalid && motDePasse.touched) {
+                <p class="erreur">Mot de passe obligatoire.</p>
+                }
+            </div>
+
+            @if (echec()) {
+            <p class="erreur erreur-globale">Identifiants incorrects.</p>
+            }
+
+            <button type="submit" class="btn-submit">Se connecter</button>
+        </form>
+    </div>
+</section>

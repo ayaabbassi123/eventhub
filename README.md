@@ -1,59 +1,41 @@
-# Eventhub
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+Application Angular 22 (composants standalone) pour consulter et réserver les événements des clubs étudiants. Les clubs organisateurs peuvent aussi publier de nouveaux événements.
 
-## Development server
+## Lancement
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Prérequis : Node.js LTS et Angular CLI 22.
 
 ```bash
-ng generate component component-name
+npm install
+ng serve --open    # http://localhost:4200
+ng build           # compilation de production
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Comptes de démonstration
 
-```bash
-ng generate --help
-```
+| E-mail | Mot de passe | Rôle |
+|---|---|---|
+| etudiant@iset.tn | etudiant123 | etudiant |
+| club@iset.tn | club123 | organisateur |
 
-## Building
+L'authentification est simulée côté client : elle ne constitue pas une sécurité réelle. Les données sont en mémoire et un rechargement de la page (F5) les réinitialise.
 
-To build the project run:
+## Exigences réalisées
 
-```bash
-ng build
-```
+| ID | Exigence | État |
+|---|---|---|
+| EF-01 | En-tête, router-outlet, pied de page en @defer | Réalisée |
+| EF-02 | Liste, carte-evenement, badges, favoris | Réalisée |
+| EF-03 | Recherche, filtre, tri, 3 pipes personnalisés | Réalisée |
+| EF-04 | Détail d'un événement | Réalisée |
+| EF-05 | Connexion et guards | Réalisée |
+| EF-06 | Réservation de places | Réalisée |
+| EF-07 | Mes réservations et annulation | Réalisée |
+| EF-08 | Création d'un événement | Réalisée |
+| EF-09 | Page 404 | Réalisée |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Bonus (EF-10)
 
-## Running unit tests
+- Bloc « Événements recommandés » sur la page détail, chargé avec `@defer`, `@placeholder` et `@loading`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

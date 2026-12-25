@@ -22,8 +22,7 @@ export class NouvelEvenement {
     club: new FormControl('', [Validators.required]),
     lieu: new FormControl('', [Validators.required]),
     date: new FormControl('', [Validators.required, dateFuture]),
-    capacite: new FormControl(5, [Validators.required, Validators.min(5), Validators.pattern(/^[0-9]+$/)]),
-    gratuit: new FormControl(true),
+capacite: new FormControl<number | null>(null, [Validators.required, Validators.min(5), Validators.pattern(/^[0-9]+$/)]),    gratuit: new FormControl(true),
   });
 
   publier() {

@@ -1,13 +1,20 @@
-<header>
-    <strong>EventHub</strong>
-    <nav>
-        <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
-        <a routerLink="/mes-reservations" routerLinkActive="actif">
-      Mes réservations ({{ reservations.miennes().length }})
-    </a> @if (session.role() === 'organisateur') {
-        <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a> }
-    </nav>
-    @if (session.utilisateur(); as u) {
-    <span>{{ u.nom }} <button (click)="session.deconnecter()">Déconnexion</button></span> } @else {
-    <a routerLink="/connexion">Connexion</a> }
+<header class="en-tete">
+    <div class="en-tete__interieur">
+        <a class="marque" routerLink="/evenements">EventHub</a>
+
+        <nav class="nav-liens">
+            <a class="nav-lien" routerLink="/evenements" routerLinkActive="actif">Événements</a>
+            <a class="nav-lien" routerLink="/mes-reservations" routerLinkActive="actif">
+                Mes réservations ({{ reservations.miennes().length }})
+            </a> @if (session.role() === 'organisateur') {
+            <a class="nav-lien" routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a> }
+        </nav>
+
+        <div class="nav-auth">
+            @if (session.utilisateur(); as u) {
+            <span class="user-nom">{{ u.nom }}</span>
+            <button class="btn-deco" (click)="deconnecter()">Déconnexion</button> } @else {
+            <a class="nav-lien" routerLink="/connexion" routerLinkActive="actif">Connexion</a> }
+        </div>
+    </div>
 </header>

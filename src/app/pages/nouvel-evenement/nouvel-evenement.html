@@ -1,21 +1,67 @@
-<h1>Nouvel événement</h1>
-<form [formGroup]="form" (ngSubmit)="publier()">
-    <p>Titre (5 à 60) <input formControlName="titre"></p>
-    <p>Description (20 caractères minimum) <textarea formControlName="description"></textarea></p>
-    <p>Catégorie
-        <select formControlName="categorie">
-      <option value="atelier">Atelier</option>
-      <option value="conference">Conférence</option>
-      <option value="competition">Compétition</option>
-      <option value="sortie">Sortie</option>
-    </select>
-    </p>
-    <p>Club <input formControlName="club"></p>
-    <p>Lieu <input formControlName="lieu"></p>
-    <p>Date et heure <input type="datetime-local" formControlName="date"></p>
-    @if (form.controls.date.errors?.['dateFuture']) {
-    <p class="erreur">La date doit être future.</p> }
-    <p>Capacité (5 places minimum) <input type="number" formControlName="capacite"></p>
-    <p><label><input type="checkbox" formControlName="gratuit"> Gratuit</label></p>
-    <button type="submit" [disabled]="form.invalid">Publier</button>
-</form>
+<section class="formulaire-page">
+    <div class="formulaire-carte">
+        <div class="formulaire-entete">
+            <h1>Nouvel événement</h1>
+            <p class="sous-titre">Publiez un événement pour la communauté EventHub.</p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="publier()" novalidate class="formulaire-grille">
+            <div class="champ">
+                <label for="titre">Titre (5 à 60)</label>
+                <input id="titre" formControlName="titre" />
+            </div>
+
+            <div class="champ">
+                <label for="description">Description (20 caractères minimum)</label>
+                <textarea id="description" rows="4" formControlName="description"></textarea>
+            </div>
+
+            <div class="ligne-deux">
+                <div class="champ">
+                    <label for="categorie">Catégorie</label>
+                    <select id="categorie" formControlName="categorie">
+            <option value="atelier">Atelier</option>
+            <option value="conference">Conférence</option>
+            <option value="competition">Compétition</option>
+            <option value="sortie">Sortie</option>
+          </select>
+                </div>
+
+                <div class="champ">
+                    <label for="club">Club</label>
+                    <input id="club" formControlName="club" />
+                </div>
+            </div>
+
+            <div class="ligne-deux">
+                <div class="champ">
+                    <label for="lieu">Lieu</label>
+                    <input id="lieu" formControlName="lieu" />
+                </div>
+
+                <div class="champ">
+                    <label for="date">Date et heure</label>
+                    <input id="date" type="datetime-local" formControlName="date" /> @if (form.controls.date.errors?.['dateFuture']) {
+                    <p class="erreur">La date doit être future.</p>
+                    }
+                </div>
+            </div>
+
+            <div class="champ">
+                <label for="capacite">Capacité (5 places minimum)</label>
+                <input id="capacite" type="number" formControlName="capacite" /> @if (form.controls.capacite.invalid && form.controls.capacite.touched) {
+                <p class="erreur">Capacité : entier, 5 minimum.</p>
+                }
+            </div>
+
+            <label class="case-gratuit">
+        <input type="checkbox" formControlName="gratuit" />
+        <span>Gratuit</span>
+      </label>
+
+            <div class="actions">
+                <button type="submit" class="btn-publier" [disabled]="form.invalid">Publier</button>
+            </div>
+        </form>
+    </div>
+</section>

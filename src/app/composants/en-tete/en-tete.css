@@ -1,17 +1,76 @@
-header {
+.en-tete {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    padding: 0.75rem 1.25rem;
+}
+
+.en-tete__interieur {
+    max-width: 1120px;
+    margin: 0 auto;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    padding: 16px;
-    background: #1b1b2f;
-    color: #fff;
+    gap: 1rem;
 }
 
-a {
-    color: #fff;
-    margin-right: 16px;
+.marque {
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    background: transparent;
 }
 
-.actif {
-    color: #ffd166;
+.marque:hover {
+    background: transparent;
+}
+
+.nav-liens,
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.nav-lien {
+    color: #334155;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.48rem 0.95rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-lien:hover,
+.nav-lien.actif {
+    background: #ede9fe;
+    border-color: #ddd6fe;
+    color: #6d28d9;
+}
+
+.user-nom {
+    color: #334155;
+    font-weight: 500;
+    margin-right: 0.25rem;
+}
+
+.btn-deco {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 0.42rem 0.85rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-deco:hover {
+    background: #fecaca;
 }

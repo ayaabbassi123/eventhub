@@ -1,13 +1,32 @@
-<h1>Mes réservations</h1>
+<section class="reservations-page">
+    <div class="reservations-conteneur">
+        <div class="reservations-entete">
+            <h1>Mes réservations</h1>
+            <p class="sous-titre">Suivez vos places réservées et gérez vos annulations.</p>
+        </div>
 
-@for (r of reservations.miennes(); track r.id) {
-<article>
-    <h2>{{ evenements.trouver(r.evenementId)?.titre }}</h2>
-    <p>Date : {{ evenements.trouver(r.evenementId)?.date | date: 'd MMM y, HH:mm' }}</p>
-    <p>Places : {{ r.nbPlaces }}</p>
-    <p>Réservé le {{ r.dateReservation | date: 'd MMM y' }}</p>
-    <button (click)="reservations.annuler(r)">Annuler</button>
-</article>
-} @empty {
-<p>Aucune réservation. <a routerLink="/evenements">Voir les événements</a></p>
-}
+        <div class="reservations-liste">
+            @for (r of reservations.miennes(); track r.id) {
+            <article class="reservation-carte">
+                <div class="reservation-infos">
+                    <h2 class="reservation-titre">{{ evenements.trouver(r.evenementId)?.titre }}</h2>
+                    <p class="reservation-meta">
+                        Date : {{ evenements.trouver(r.evenementId)?.date | date: 'd MMM y, HH:mm' }}
+                    </p>
+                    <p class="reservation-meta">
+                        Places : {{ r.nbPlaces }} · Réservé le {{ r.dateReservation | date: 'd MMM y' }}
+                    </p>
+                </div>
+                <button type="button" class="btn-annuler" (click)="reservations.annuler(r)">
+            Annuler
+          </button>
+            </article>
+            } @empty {
+            <div class="etat-vide">
+                <p class="etat-vide__texte">Aucune réservation.</p>
+                <a routerLink="/evenements" class="btn-pill">Voir les événements</a>
+            </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,3 +1,64 @@
-.erreur {
+    .erreur {
     color: #c3002f;
 }
+
+:host {
+    display: block;
+    max-width: 440px;
+    margin: 24px auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 2px solid #ddd6fe;
+    border-radius: 20px;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    text-align: center;
+    color: #0f172a;
+}
+
+p {
+    color: #334155;
+    font-weight: 600;
+}
+
+input:not([type='checkbox']) {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 14px;
+    font: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+input:focus {
+    outline: 2px solid #6d28d9;
+}
+
+input[type='checkbox'] {
+    accent-color: #6d28d9;
+    margin-right: 8px;
+}
+
+input.ng-invalid.ng-touched {
+    border-color: #c3002f;
+}
+
+.erreur {
+    color: #c3002f;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #6d28d9;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    border:

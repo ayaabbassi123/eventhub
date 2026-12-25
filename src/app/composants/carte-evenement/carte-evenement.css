@@ -1,6 +1,7 @@
 article {
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    background: #ffffff;
+    border: 2px solid #ddd6fe;
+    border-radius: 20px;
     padding: 16px;
 }
 
@@ -12,4 +13,21 @@ a {
 .passe {
     opacity: 0.5;
     filter: grayscale(1);
+}
+
+button {
+    display: block;
+    margin: 16px auto 0;
+    padding: 10px 24px;
+    background: #646e6e;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #12870b;
 }
